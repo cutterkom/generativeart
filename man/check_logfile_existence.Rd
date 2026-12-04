@@ -10,7 +10,7 @@ check_logfile_existence()
 a data frame
 }
 \description{
-This function loads the logfile, if it exists. If it doesn't, it will create one.
+Loads a nonempty logfile or initializes a new log data frame.
 }
 \examples{
 \dontrun{

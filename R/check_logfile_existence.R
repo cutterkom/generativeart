@@ -1,6 +1,6 @@
 #' Check, if a logfile exists
 #'
-#' This function loads the logfile, if it exists. If it doesn't, it will create one.
+#' Loads a nonempty logfile or initializes a new log data frame.
 #' @return a data frame
 #' @seealso \code{\link{generate_logfile_entry}} get the data to be logged
 #' @export
@@ -10,7 +10,7 @@
 #' }
 
 check_logfile_existence <- function() {
-  if (file.exists(LOGFILE_PATH)) {
+  if (file.exists(LOGFILE_PATH) && !isTRUE(file.size(LOGFILE_PATH) == 0)) {
     print("load logfile")
     logfile <- read.csv(LOGFILE_PATH, sep = "\t", stringsAsFactors = F)
   } else {
