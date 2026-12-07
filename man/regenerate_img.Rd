@@ -4,7 +4,7 @@
 \alias{regenerate_img}
 \title{Recreate an image}
 \usage{
-regenerate_img(seed_to_recreate, filetype, polar = FALSE)
+regenerate_img(seed_to_recreate, filetype = "png", polar = FALSE, ...)
 }
 \arguments{
 \item{seed_to_recreate}{the seed of the original image that either put in as a numeric value or vector from "get_seed_from_logfile()"}
@@ -12,15 +12,21 @@ regenerate_img(seed_to_recreate, filetype, polar = FALSE)
 \item{filetype}{set the file type for the image}
 
 \item{polar}{logical should the plot have a polar coordinate system ("polar = TRUE") or a cartesian coordinate system ("polar = FALSE")}
+
+\item{...}{Additional arguments passed to \code{\link{generate_plot}}, such
+as \code{color} and \code{background_color}.}
 }
 \value{
 an image as png
 }
 \description{
-This is the main function to recreate a previous generated image. It takes all relevant information from the log file to get exactly the same result. By using the same formula and the same seed you get the same randon numbers.
+Recreate an image from its logged formula and seed. Supply the original
+coordinate system and colors to reproduce its appearance.
 }
 \examples{
-regenerate_img(0104, polar = FALSE)
+\dontrun{
+regenerate_img(104, polar = FALSE, color = "navy", background_color = "gold")
+}
 }
 \seealso{
 \code{\link{get_formula_from_logfile}} get the formula for recreation
