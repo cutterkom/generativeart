@@ -48,14 +48,14 @@ In `logfile/` you will find a `csv` file that saves the `file_name`, the `seed` 
 library(generativeart)
 
 # set the paths
-IMG_DIR <- "img/"
-IMG_SUBDIR <- "everything/"
-IMG_SUBDIR2 <- "handpicked/"
-IMG_PATH <- paste0(IMG_DIR, IMG_SUBDIR)
+IMG_DIR <- "img"
+IMG_SUBDIR <- "everything"
+IMG_SUBDIR2 <- "handpicked"
+IMG_PATH <- file.path(IMG_DIR, IMG_SUBDIR)
 
-LOGFILE_DIR <- "logfile/"
+LOGFILE_DIR <- "logfile"
 LOGFILE <- "logfile.csv"
-LOGFILE_PATH <- paste0(LOGFILE_DIR, LOGFILE)
+LOGFILE_PATH <- file.path(LOGFILE_DIR, LOGFILE)
 
 # create the directory structure
 generativeart::setup_directories(IMG_DIR, IMG_SUBDIR, IMG_SUBDIR2, LOGFILE_DIR)

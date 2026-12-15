@@ -12,8 +12,10 @@
 #' setup_directories("img/", "everything/", "handpicked/", "logfile/")
 
 setup_directories <- function(img_path, img_subdir, img_subdir2, logfile_dir) {
+  img_subdir <- file.path(img_path, img_subdir)
+  img_subdir2 <- file.path(img_path, img_subdir2)
   ifelse(!dir.exists(img_path), dir.create(img_path), NA)
-  ifelse(!dir.exists(paste0(img_path, img_subdir)), dir.create(paste0(img_path, "/", img_subdir)), NA)
-  ifelse(!dir.exists(paste0(img_path, img_subdir2)), dir.create(paste0(img_path, "/", img_subdir2)), NA)
+  ifelse(!dir.exists(img_subdir), dir.create(img_subdir), NA)
+  ifelse(!dir.exists(img_subdir2), dir.create(img_subdir2), NA)
   ifelse(!dir.exists(logfile_dir), dir.create(logfile_dir), NA)
 }

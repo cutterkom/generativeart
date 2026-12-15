@@ -40,6 +40,10 @@ generate_plot <- function(df, file_name, polar, filetype, color = "black", backg
         plot.background = element_rect(fill = background_color)
         )
   }
-  ggplot2::ggsave(plot, filename = paste0(IMG_PATH, file_name), width = 6, height = 6, device = filetype)
+  output_dir <- if (identical(IMG_PATH, "")) NULL else IMG_PATH
+  ggplot2::ggsave(
+    filename = file_name, plot = plot, path = output_dir,
+    width = 6, height = 6, device = filetype
+  )
   print("image saved...")
 }
