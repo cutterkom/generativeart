@@ -4,7 +4,6 @@
 #' @param df the data frame created with `generate_data()`
 #' @param file_name the file name for saving the plot
 #' @param polar do you want to use a polar coordinate system? The default is a cartesian coordinate system.
-#' @param file_name filetype of the final image. Default is `png`, for other options see the `devics` argument in `gggplot::gsave()`
 #' @param color color of the points. default is black
 #' @param background_color background color of the plaut. default is white.
 #' @param filetype set the file type for the image
@@ -12,7 +11,12 @@
 #' @seealso \code{\link{generate_data}} where the data is created
 #' @export
 #' @examples
-#' generate_plot(df, file_name, polar = FALSE)
+#' \dontrun{
+#' # Configure IMG_PATH as shown in the README.
+#' df <- data.frame(x = 1:3, y = c(1, 3, 2))
+#' generate_plot(df, file_name = "artwork.png", polar = FALSE,
+#'               filetype = "png")
+#' }
 #' @import ggplot2
 #' @importFrom magrittr %>%
 

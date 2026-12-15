@@ -25,7 +25,9 @@ coordinate system and colors to reproduce its appearance.
 }
 \examples{
 \dontrun{
-regenerate_img(104, polar = FALSE, color = "navy", background_color = "gold")
+# After generating an image with the setup in the README:
+seed <- tail(check_logfile_existence()$seed, 1L)
+regenerate_img(seed, polar = FALSE, color = "navy", background_color = "gold")
 }
 }
 \seealso{

@@ -19,5 +19,5 @@ This function creates a vector of random numbers between 1 and 10000 that are us
 generate_seeds(3) #creates the seeds for three images
 }
 \seealso{
-\code{\link{generate_filenames}} the file names are created based on the seed
+\code{\link{generate_filename}} the file names are created based on the seed
 }

@@ -9,7 +9,9 @@
 #' @return four dir within your working directory
 #' @export
 #' @examples
-#' setup_directories("img/", "everything/", "handpicked/", "logfile/")
+#' img_dir <- tempfile("generativeart-img-")
+#' log_dir <- tempfile("generativeart-log-")
+#' setup_directories(paste0(img_dir, "/"), "everything/", "handpicked/", log_dir)
 
 setup_directories <- function(img_path, img_subdir, img_subdir2, logfile_dir) {
   ifelse(!dir.exists(img_path), dir.create(img_path), NA)

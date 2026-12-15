@@ -8,7 +8,11 @@
 #' @seealso \code{\link{regenerate_img}} function to recreate an image
 #' @export
 #' @examples
-#' get_formula_from_logfile(0104)
+#' \dontrun{
+#' # After generating an image with the setup in the README:
+#' seed <- tail(check_logfile_existence()$seed, 1L)
+#' get_formula_from_logfile(seed, filetype = "png")
+#' }
 #' @importFrom magrittr %>%
 #' @importFrom dplyr filter
 

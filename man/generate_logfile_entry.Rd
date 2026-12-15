@@ -22,7 +22,13 @@ a data frame and a saved csv-file
 This function saves the information in order to recreate an image with random elements and appends it to the logfile.
 }
 \examples{
-generate_logfile_entry(logfile, formula, seed, file_name)
+\dontrun{
+# Set LOGFILE_PATH as shown in the README.
+formula <- list(x = quote(x_i + y_i), y = quote(x_i - y_i))
+logfile <- check_logfile_existence()
+generate_logfile_entry(logfile, formula, seed = 104,
+                       file_name = "artwork.png")
+}
 }
 \seealso{
 \code{\link{check_logfile_existence}} check, if there is a logfile

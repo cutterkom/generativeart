@@ -8,7 +8,7 @@
 #' @keywords cats
 #' @export
 #' @examples
-#' generate_filename(0104)
+#' generate_filename(0104, filetype = "png")
 
 generate_filename <- function(seed, filetype) {
   file_name <- paste0(format(Sys.time(), "%Y-%m-%d-%H-%M"), "_seed_", seed, ".", filetype)

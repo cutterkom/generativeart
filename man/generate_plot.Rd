@@ -16,7 +16,7 @@ generate_plot(
 \arguments{
 \item{df}{the data frame created with `generate_data()`}
 
-\item{file_name}{filetype of the final image. Default is `png`, for other options see the `devics` argument in `gggplot::gsave()`}
+\item{file_name}{the file name for saving the plot}
 
 \item{polar}{do you want to use a polar coordinate system? The default is a cartesian coordinate system.}
 
@@ -33,7 +33,12 @@ a png file
 This function plots previously created data.
 }
 \examples{
-generate_plot(df, file_name, polar = FALSE)
+\dontrun{
+# Configure IMG_PATH as shown in the README.
+df <- data.frame(x = 1:3, y = c(1, 3, 2))
+generate_plot(df, file_name = "artwork.png", polar = FALSE,
+              filetype = "png")
+}
 }
 \seealso{
 \code{\link{generate_data}} where the data is created

@@ -16,14 +16,9 @@ data frame
 The generative images are based on values in a dataframe. This function creates the data by transforming the base values `seq(-pi, pi)` with a `formula`.
 }
 \examples{
-\dontrun{
-generate_data(formula)
-}
-# an example for a formula:
-formula <- list(
-  x = quote(runif(1, -1, 1) * pi_x^2 -sin(pi_y^2)),
-  y = quote(runif(1, -1, 1) * pi_y^3-cos(pi_x^2))
- )
+formula <- list(x = quote(x_i^2 - sin(y_i^2)),
+                y = quote(y_i^3 - cos(x_i^2)))
+head(generate_data(formula))
 }
 \seealso{
 \code{\link{generate_plot}} the returned data frame is the input to generate the plot

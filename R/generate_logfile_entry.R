@@ -9,7 +9,13 @@
 #' @seealso \code{\link{check_logfile_existence}} check, if there is a logfile
 #' @export
 #' @examples
-#' generate_logfile_entry(logfile, formula, seed, file_name)
+#' \dontrun{
+#' # Set LOGFILE_PATH as shown in the README.
+#' formula <- list(x = quote(x_i + y_i), y = quote(x_i - y_i))
+#' logfile <- check_logfile_existence()
+#' generate_logfile_entry(logfile, formula, seed = 104,
+#'                        file_name = "artwork.png")
+#' }
 #' @importFrom dplyr bind_rows
 
 generate_logfile_entry <- function(logfile, formula, seed, file_name) {

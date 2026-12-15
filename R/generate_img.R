@@ -15,8 +15,12 @@
 #' @seealso \code{\link{generate_plot}} plot the data and save a png file
 #' @export
 #' @examples
-#' generate_img(formula = my_formula, nr_of_img = 3, polar = FALSE)
-#' generate_img(formula = my_formula, nr_of_img = 3, polar = FALSE, color = "#101820", background_color = "#F2AA4C")
+#' \dontrun{
+#' # Configure IMG_PATH and LOGFILE_PATH as shown in the README.
+#' formula <- list(x = quote(x_i + y_i), y = quote(x_i - y_i))
+#' generate_img(formula, nr_of_img = 1, polar = FALSE,
+#'              color = "#101820", background_color = "#F2AA4C")
+#' }
 #' @importFrom purrr map
 
 generate_img <- function(formula, nr_of_img, polar = FALSE, filetype = "png", ...) {

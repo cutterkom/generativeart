@@ -18,7 +18,11 @@ a list containing the formula
 Extracts the formula of an image from the log file in order to be able to recreate the image.
 }
 \examples{
-get_formula_from_logfile(0104)
+\dontrun{
+# After generating an image with the setup in the README:
+seed <- tail(check_logfile_existence()$seed, 1L)
+get_formula_from_logfile(seed, filetype = "png")
+}
 }
 \seealso{
 \code{\link{get_seed_from_logfile}} get the seed, which is used as input

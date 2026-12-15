@@ -6,6 +6,7 @@
 #' @export
 #' @examples
 #' \dontrun{
+#' # Set LOGFILE_PATH as shown in the README.
 #' check_logfile_existence()
 #' }
 
