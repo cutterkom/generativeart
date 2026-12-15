@@ -23,5 +23,7 @@ I use a certain directory structure for image creation. Every image is saved und
 You only need to call this function one time.
 }
 \examples{
-setup_directories("img/", "everything/", "handpicked/", "logfile/")
+img_dir <- tempfile("generativeart-img-")
+log_dir <- tempfile("generativeart-log-")
+setup_directories(paste0(img_dir, "/"), "everything/", "handpicked/", log_dir)
 }

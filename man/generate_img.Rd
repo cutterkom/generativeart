@@ -24,8 +24,12 @@ as many png files as you net in "nr_of_img"
 This is the main function of the package generativeimgR. It calls all the other function neccessary to produce multiple generative images at once.
 }
 \examples{
-generate_img(formula = my_formula, nr_of_img = 3, polar = FALSE)
-generate_img(formula = my_formula, nr_of_img = 3, polar = FALSE, color = "#101820", background_color = "#F2AA4C")
+\dontrun{
+# Configure IMG_PATH and LOGFILE_PATH as shown in the README.
+formula <- list(x = quote(x_i + y_i), y = quote(x_i - y_i))
+generate_img(formula, nr_of_img = 1, polar = FALSE,
+             color = "#101820", background_color = "#F2AA4C")
+}
 }
 \seealso{
 \code{\link{generate_seeds}} generate the seeds for the randomness
