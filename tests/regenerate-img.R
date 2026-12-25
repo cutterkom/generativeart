@@ -29,4 +29,19 @@ if (capabilities("png")) {
   default <- file.path(output_dir, tail(log$file_name, 1))
   default_md5 <- unname(tools::md5sum(default))
   stopifnot(!is.na(default_md5), !identical(original_md5, default_md5))
+
+  # Several seeds: each image is recreated with its own logged formula.
+  other <- list(x = quote(runif(1) * x_i), y = quote(y_i^2))
+  set.seed(1)
+  generate_img(other, 1)
+  log <- check_logfile_existence()
+  seeds <- c(log$seed[2], tail(log$seed, 1))
+  stopifnot(setequal(get_seed_from_logfile(seeds), seeds))
+  rows <- nrow(log)
+  regenerate_img(seeds)
+  added <- check_logfile_existence()[-seq_len(rows), ]
+  logged <- log[match(added$seed, log$seed), ]
+  stopifnot(setequal(added$seed, seeds),
+            identical(added$formula_x, logged$formula_x),
+            identical(added$formula_y, logged$formula_y))
 }

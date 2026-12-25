@@ -18,9 +18,9 @@
 #' @importFrom purrr map
 
 regenerate_img <- function(seed_to_recreate, filetype = "png", polar = FALSE, ...) {
-  formula <- get_formula_from_logfile(seed_to_recreate, filetype)
   seeds <- get_seed_from_logfile(seed_to_recreate)
   purrr::map(seeds, function(seed){
+    formula <- get_formula_from_logfile(seed, filetype)
     set.seed(seed)
     file_name <- generate_filename(seed, filetype)
     logfile <- check_logfile_existence()
